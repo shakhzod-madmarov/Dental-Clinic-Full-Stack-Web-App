@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import * as XLSX from "xlsx";
 import { AdminContext } from "../../context/AdminContext";
+import { normalizeText } from "../../utils/text";
 
 const RANGE_OPTIONS = [
   { value: "today", label: "Bugun" },
@@ -275,14 +276,20 @@ const Dashboard = () => {
   const tableRows = useMemo(() => {
     const rows = [...byDentist];
     const needle = q.trim().toLowerCase();
+    const normNeedle = normalizeText(needle);
 
     let filtered = rows;
     if (needle) {
-      filtered = rows.filter((r) =>
-        String(r.name || "")
-          .toLowerCase()
-          .includes(needle),
-      );
+      filtered = rows.filter((r) => {
+        const rawName = String(r.name || "");
+        const nameLc = rawName.toLowerCase();
+        const nameNorm = normalizeText(rawName);
+
+        return (
+          nameLc.includes(needle) ||
+          (normNeedle && nameNorm.includes(normNeedle))
+        );
+      });
     }
 
     const getVal = (r) => {
@@ -973,7 +980,7 @@ const Dashboard = () => {
                                 href={`/all-dentists/${d.dentistId}`}
                                 className="rounded-xl border border-gray-200 px-4 py-2.5 text-[14px] font-semibold text-grayDark hover:bg-grayLight"
                               >
-                                Profil
+                                Akkaunt
                               </a>
                             </div>
                           </td>

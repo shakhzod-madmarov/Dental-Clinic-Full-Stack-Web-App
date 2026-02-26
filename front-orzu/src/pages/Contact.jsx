@@ -1,11 +1,10 @@
-import { useState } from "react";
-import emailjs from "emailjs-com";
-
-const EMAILJS_SERVICE = "service_b89y2ir";
-const EMAILJS_TEMPLATE = "template_ba4wnh4";
-const EMAILJS_USER = "HEGuGH7nflbWTN6US";
+import { useState, useContext } from "react";
+import axios from "axios";
+import { AppContext } from "../context/AppContext";
 
 const Contact = () => {
+  const { backendUrl } = useContext(AppContext);
+
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -86,40 +85,46 @@ const Contact = () => {
     setErrors((p) => ({ ...p, phone: "" }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setLoading(true);
     setStatus({ type: "", message: "" });
 
-    const templateParams = {
-      user_name: formData.name,
-      user_phone: formData.phone,
-      user_email: formData.email || "—",
-      message: formData.message,
-    };
+    try {
+      const { data } = await axios.post(
+        `${backendUrl}/api/public/contact`,
+        formData,
+      );
 
-    emailjs
-      .send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, templateParams, EMAILJS_USER)
-      .then(
-        () => {
-          setStatus({
-            type: "success",
-            message: "Xabaringiz yuborildi — tez orada bog‘lanamiz.",
-          });
-          setFormData({ name: "", phone: "", email: "", message: "" });
-          setErrors({});
-        },
-        (err) => {
-          console.error("EmailJS error:", err);
-          setStatus({
-            type: "error",
-            message: "Xatolik yuz berdi. Iltimos, qayta urinib ko‘ring.",
-          });
-        }
-      )
-      .finally(() => setLoading(false));
+      if (data.success) {
+        setStatus({
+          type: "success",
+          message: data.message,
+        });
+
+        setFormData({
+          name: "",
+          phone: "",
+          email: "",
+          message: "",
+        });
+      } else {
+        setStatus({
+          type: "error",
+          message: data.message,
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      setStatus({
+        type: "error",
+        message: "Xatolik yuz berdi.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -163,10 +168,10 @@ const Contact = () => {
             <div>
               <strong className="mr-2">Email:</strong>
               <a
-                href="mailto:info@orzustoma.uz"
+                href="mailto:orzustomadenta@gmail.com"
                 className="hover:text-primary font-medium"
               >
-                info@orzustoma.uz
+                orzustomadenta@gmail.com
               </a>
             </div>
             <div>
@@ -329,7 +334,7 @@ const Contact = () => {
           </div>
           <div className="mt-6 rounded-lg overflow-hidden border border-gray-100 shadow-sm">
             <iframe
-              title="Orzu Stoma manzili"
+              title="Orzu Stoma Denta manzili"
               src="https://yandex.ru/map-widget/v1/-/CLH6F2Pk"
               width="100%"
               height="220"

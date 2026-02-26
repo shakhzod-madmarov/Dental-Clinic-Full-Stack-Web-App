@@ -5,12 +5,12 @@ import { toast } from "react-toastify";
 import { AdminContext } from "../../context/AdminContext";
 
 const specialityOptions = [
-  "Terapevtik stomatologiya (Tish terapevti)",
+  "Terapevtik stomatologiya",
   "Ortodontiya",
   "Ortopedik stomatologiya",
-  "Jarrohlik stomatologiya (Stomatolog-xirurgiya)",
+  "Stomatologiya Jarrohligi",
   "Parodontologiya",
-  "Bolalar stomatologiyasi (Pedodontiya)",
+  "Bolalar stomatologiyasi",
   "Implantologiya",
   "Estetik stomatologiya",
   "Rentgenologiya",
@@ -92,7 +92,7 @@ const DentistDetails = () => {
         setImageFile(null);
         setImagePreview(d?.image || "");
       } catch {
-        toast.error("Profilni yuklashda xatolik");
+        toast.error("Akkauntni yuklashda xatolik");
         setForm(null);
       } finally {
         setLoading(false);
@@ -230,7 +230,7 @@ const DentistDetails = () => {
         return;
       }
 
-      toast.success("Profil saqlandi");
+      toast.success("Akkaunt saqlandi");
 
       const d = data.dentist;
       setForm((p) => ({
@@ -312,7 +312,7 @@ const DentistDetails = () => {
             <form onSubmit={onSave} noValidate>
               <fieldset className="space-y-5">
                 <legend className="text-sm font-semibold text-gray-700">
-                  Stomatolog profili (Admin tahriri)
+                  Stomatolog akkaunti (Admin tahriri)
                 </legend>
                 <Field label="Ism Sharif" error={errors.name}>
                   <input

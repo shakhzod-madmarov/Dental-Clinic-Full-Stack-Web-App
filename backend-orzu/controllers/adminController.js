@@ -432,7 +432,7 @@ export const adminUpdateDentist = async (req, res) => {
 
     return res.json({
       success: true,
-      message: "Profil muvaffaqiyatli yangilandi",
+      message: "Akkaunt muvaffaqiyatli yangilandi",
       dentist,
     });
   } catch (e) {

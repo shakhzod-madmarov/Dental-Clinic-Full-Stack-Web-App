@@ -46,7 +46,7 @@ const Navbar = () => {
         <div className="flex items-center gap-2">
           <img
             src={assets.logo}
-            alt="Orzu Stoma"
+            alt="Orzu Stoma Denta"
             className="w-10 h-10 object-contain"
           />
           <span className="hidden sm:inline text-white font-semibold text-sm">

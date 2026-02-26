@@ -62,7 +62,6 @@ const AdminDentistLogin = () => {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-grayLight flex flex-col">
-      {/* TITLE */}
       <section className="w-full py-10 bg-gradient-to-r from-primary to-secondary text-white shadow-sm">
         <div className="max-w-xl mx-auto px-4 text-center">
           <h1 className="text-3xl font-bold mb-1">{role} tizimiga kirish</h1>

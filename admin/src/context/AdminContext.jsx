@@ -243,13 +243,13 @@ const AdminContextProvider = ({ children }) => {
         return forced;
       }
 
-      if (data?.success) toast.success(data.message || "Walk-in yuborildi");
-      else toast.error(data?.message || "Walk-in yuborishda xatolik");
+      if (data?.success) toast.success(data.message || "Jonli yuborildi");
+      else toast.error(data?.message || "Jonli Yuborishda xatolik");
 
       return data;
-    } catch {
-      toast.error("Walk-in yuborishda xatolik");
-      return { success: false, message: "Walk-in yuborishda xatolik" };
+    } catch (error) {
+      toast.error("Jonli Yuborishda xatolik");
+      return { success: false, message: "Jonli Yuborishda xatolik" };
     }
   };
 

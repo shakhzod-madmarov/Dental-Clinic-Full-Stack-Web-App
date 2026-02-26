@@ -36,7 +36,7 @@ const DentistsList = () => {
                   <Link
                     to={`/all-dentists/${dentist._id}`}
                     className="w-full max-w-sm bg-white rounded-xl shadow-md border border-gray-100 p-6 flex flex-col items-center text-center hover:shadow-lg transition"
-                    aria-label={`${dentist.name} profiliga o‘tish`}
+                    aria-label={`${dentist.name} Akkauntga o‘tish`}
                   >
                     <figure className="mb-5">
                       <img

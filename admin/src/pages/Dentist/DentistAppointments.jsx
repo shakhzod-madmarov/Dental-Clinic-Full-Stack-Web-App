@@ -4,6 +4,7 @@ import { DentistContext } from "../../context/DentistContext";
 import { formatDMY, formatWeekdayDMY } from "../../utils/date";
 import WalkInModal from "../../components/WalkInModal";
 import { useAppointmentsDayPagination } from "../../hooks/useAppointmentsDayPagination";
+import { normalizeText } from "../../utils/text";
 
 const pad2 = (n) => String(n).padStart(2, "0");
 const digitsOnly = (v) => String(v ?? "").replace(/\D/g, "");
@@ -831,17 +832,25 @@ const DentistAppointments = () => {
 
     if (customDate) list = list.filter((a) => a.slotDate === customDate);
 
-    if (search.trim()) {
-      const term = search.toLowerCase();
-      const digits = term.replace(/\D/g, "");
+       if (search.trim()) {
+         const term = search.toLowerCase();
+         const digits = term.replace(/\D/g, "");
+         const normTerm = normalizeUzText(term);
 
-      list = list.filter((a) => {
-        const patientObj = a.userData || a.userId || {};
-        const name = (patientObj?.name || "").toLowerCase();
-        const phone = (patientObj?.phone || "").replace(/\D/g, "");
-        return name.includes(term) || (digits && phone.includes(digits));
-      });
-    }
+         list = list.filter((a) => {
+           const patientObj = a.userData || a.userId || {};
+           const rawName = patientObj?.name || "";
+           const nameLc = rawName.toLowerCase();
+           const nameNorm = normalizeUzText(rawName);
+           const phone = (patientObj?.phone || "").replace(/\D/g, "");
+
+           return (
+             nameLc.includes(term) ||
+             (normTerm && nameNorm.includes(normTerm)) ||
+             (digits && phone.includes(digits))
+           );
+         });
+       }
 
     return list;
   }, [appointments, filter, customDate, search, today, selectedPatientId]);
@@ -922,7 +931,7 @@ const {
                   : "bg-primary text-white hover:opacity-90"
               }`}
             >
-              Walk-in qo‘shish
+              Jonli qo‘shish
             </button>
 
             <p className="text-sm text-gray-500 mt-2">
@@ -1250,8 +1259,6 @@ const {
         }}
         onSubmitPay={submitPayIn}
       />
-
-      {/* ✅ WALK-IN MODAL MUST BE INSIDE RETURN */}
       {walkInOpen && (
         <WalkInModal
           dentist={{ name: profile?.name || "Stomatolog" }}

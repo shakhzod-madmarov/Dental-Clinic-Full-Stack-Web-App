@@ -42,7 +42,7 @@ const playOnce = async () => {
     await a.play();
     return true;
   } catch {
-    return false; 
+    return false;
   }
 };
 
@@ -93,9 +93,9 @@ const toggleFullscreen = async () => {
 const isFullscreenNow = () =>
   Boolean(
     document.fullscreenElement ||
-      document.webkitFullscreenElement ||
-      document.mozFullScreenElement ||
-      document.msFullscreenElement,
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement,
   );
 
 export default function QueueDisplay() {
@@ -139,7 +139,7 @@ export default function QueueDisplay() {
   }, []);
 
   useEffect(() => {
-    getAudio(); 
+    getAudio();
 
     const onUserGesture = async () => {
       const ok = await playOnce();
@@ -371,19 +371,19 @@ export default function QueueDisplay() {
         </div>
       ) : null}
 
-      <div className="flex items-center justify-between px-10 py-5 bg-primary text-white shadow-md">
+      <div className="flex items-center justify-between px-20 py-5 bg-white border-b border-b-gray-300">
         <div className="flex items-center gap-4">
           <img src={logo} alt="logo" className="h-14" />
-          <div className="text-3xl font-extrabold tracking-wide">Orzu Stoma</div>
+          <div className="text-3xl font-extrabold tracking-wide text-primary">
+            Orzu Stoma Denta
+          </div>
         </div>
-
-        <div className="flex items-center gap-6">
-          <div className="text-2xl font-extrabold tracking-wide">
+        <div className="flex items-center gap-8">
+          <div className="text-2xl font-bold text-grayDark">
             {data?.serverTime
               ? formatDateTimeDMY_DOT_FromISO(data.serverTime)
               : "—"}
           </div>
-
           {!isFullscreen ? (
             <button
               onClick={async () => {
@@ -392,9 +392,9 @@ export default function QueueDisplay() {
                 stopAudio();
                 setSoundReady(ok);
               }}
-              className="bg-secondary px-6 py-3 rounded-2xl text-sm font-extrabold hover:opacity-90 transition shadow-md"
+              className="border border-thirdary text-thirdary px-5 py-2 rounded-[20px] font-semibold hover:bg-thirdary hover:text-white transition"
             >
-              To‘liq ekran
+              Fullscreen
             </button>
           ) : null}
         </div>
@@ -421,7 +421,9 @@ export default function QueueDisplay() {
               const dentistId = String(d?.dentist?.id || "");
               const dentistName = safeName(d?.dentist?.name);
 
-              const img = d?.dentist?.image ? `${API_BASE}${d.dentist.image}` : "";
+              const img = d?.dentist?.image
+                ? `${API_BASE}${d.dentist.image}`
+                : "";
 
               const curNo = d?.current?.queueNo ? `#${d.current.queueNo}` : "—";
               const curName = d?.current?.patient?.name
@@ -435,7 +437,8 @@ export default function QueueDisplay() {
 
               const isBusy = Boolean(d?.current);
               const hasNext = Boolean(d?.next);
-              const isCallable = !isBusy && hasNext && Boolean(d?.next?.shouldCall);
+              const isCallable =
+                !isBusy && hasNext && Boolean(d?.next?.shouldCall);
               const isScheduledWaiting = !isBusy && hasNext && !isCallable;
 
               return (

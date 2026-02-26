@@ -14,7 +14,7 @@ const AddDentist = () => {
     password: "",
     gender: "",
     experience: "",
-    speciality: [], 
+    speciality: [],
     degree: "",
     about: "",
     image: "",
@@ -27,12 +27,12 @@ const AddDentist = () => {
   const { backendUrl, aToken } = useContext(AdminContext);
 
   const specialityOptions = [
-    "Terapevtik stomatologiya (Tish terapevti)",
+    "Terapevtik stomatologiya",
     "Ortodontiya",
     "Ortopedik stomatologiya",
-    "Jarrohlik stomatologiya (Stomatolog-xirurgiya)",
+    "Stomatologiya Jarrohligi",
     "Parodontologiya",
-    "Bolalar stomatologiyasi (Pedodontiya)",
+    "Bolalar stomatologiyasi",
     "Implantologiya",
     "Estetik stomatologiya",
     "Rentgenologiya",

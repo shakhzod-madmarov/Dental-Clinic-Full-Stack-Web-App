@@ -121,7 +121,6 @@ const DentistDashboard = () => {
   return (
     <main className="w-full p-4 sm:p-6 bg-gray-50 min-h-screen">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* HEADER */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold text-primary">

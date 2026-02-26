@@ -34,11 +34,11 @@ const AppContextProvider = ({ children }) => {
       if (data.success) {
         setUserData(data.userData);
       } else {
-        toast.error(data.message || "Profilni yuklab bo‘lmadi");
+        toast.error(data.message || "Akkauntni yuklab bo‘lmadi");
       }
     } catch (error) {
       console.error("getUserProfile error:", error);
-      toast.error(error?.response?.data?.message || "Profilni yuklab bo‘lmadi");
+      toast.error(error?.response?.data?.message || "Akkauntni yuklab bo‘lmadi");
     }
   };
 

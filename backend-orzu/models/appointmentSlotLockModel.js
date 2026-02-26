@@ -14,7 +14,7 @@ const appointmentSlotLockSchema = new mongoose.Schema(
       ref: "appointment",
       default: null,
     },
-    bookingKey: { type: String, required: true }, // internal key
+    bookingKey: { type: String, required: true }, 
   },
   {
     versionKey: false,

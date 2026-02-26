@@ -3,13 +3,13 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 
 const specialityList = [
-  "Ayol Stomatolog",
-  "Terapevtik stomatologiya (Tish terapevti)",
+  "Ayol stomatolog",
+  "Terapevtik stomatologiya",
   "Ortodontiya",
   "Ortopedik stomatologiya",
-  "Jarrohlik stomatologiya (Stomatolog-xirurgiya)",
+  "Stomatologiya Jarrohligi",
   "Parodontologiya",
-  "Bolalar stomatologiyasi (Pedodontiya)",
+  "Bolalar stomatologiyasi",
   "Implantologiya",
   "Estetik stomatologiya",
   "Rentgenologiya",
@@ -34,7 +34,7 @@ const Dentists = () => {
     setSelectedSpeciality(param);
 
     if (param) {
-      if (normalize(param) === normalize("Ayol Stomatolog")) {
+      if (normalize(param) === normalize("Ayol stomatolog")) {
         setFilteredDentists(
           (dentists || []).filter((d) => d.gender === "female"),
         );

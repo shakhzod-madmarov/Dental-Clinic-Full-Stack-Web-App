@@ -110,8 +110,8 @@ const LiveDentistsBar = () => {
               }`}
             >
               {work.state === "BUSY"
-                ? "Majburan Walk-in yuborish"
-                : "Walk-in yuborish"}
+                ? "Majburan Jonli Yuborish"
+                : "Jonli Yuborish"}
             </button>
           </div>
         ))}

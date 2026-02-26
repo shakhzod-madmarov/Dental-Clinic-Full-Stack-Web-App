@@ -314,9 +314,9 @@ const Login = () => {
 
   const title =
     mode === "signup"
-      ? "Hisob (Profil) yaratish"
+      ? "Akkaunt yaratish"
       : mode === "login"
-        ? "Tizimga (Profilga) kirish"
+        ? "Akkauntga kirish"
         : "Akkauntni faollashtirish";
 
   return (
@@ -336,7 +336,7 @@ const Login = () => {
             <>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Profil rasmi (ixtiyoriy)
+                  Akkaunt rasmi
                 </label>
                 <input
                   type="file"
@@ -584,9 +584,9 @@ const Login = () => {
             className="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 rounded-md shadow hover:opacity-95 transition"
           >
             {mode === "signup"
-              ? "Hisob (Profil) yaratish"
+              ? "Akkaunt yaratish"
               : mode === "login"
-                ? "Tizimga (Profilga) kirish"
+                ? "Akkauntga kirish"
                 : "Faollashtirish"}
           </button>
         </form>

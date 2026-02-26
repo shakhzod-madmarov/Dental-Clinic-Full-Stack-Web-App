@@ -149,7 +149,7 @@ const WalkInModal = ({
       >
         <div className="flex justify-between mb-4">
           <h2 className="text-xl font-semibold">
-            Walk-in bemor — {dentist?.name}
+            Jonli Yuborish — {dentist?.name}
           </h2>
           <button onClick={onClose} className="text-xl">
             ✕

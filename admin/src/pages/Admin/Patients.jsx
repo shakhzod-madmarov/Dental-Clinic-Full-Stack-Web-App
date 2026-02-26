@@ -6,6 +6,7 @@ import { AdminContext } from "../../context/AdminContext";
 import PatientModal from "../../components/PatientModal";
 import { formatDateTimeISO } from "../../utils/date";
 import profilePic from "../../assets/profile_pic.png";
+import { normalizeText } from "../../utils/text";
 
 const digitsOnly = (v) => String(v ?? "").replace(/\D/g, "");
 const fmtMoney = (n) => Number(n || 0).toLocaleString("uz-UZ");
@@ -71,15 +72,23 @@ const Patients = () => {
 
     const term = search.toLowerCase();
     const dig = digitsOnly(term);
+    const normTerm = normalizeText(term);
 
     return patients.filter((p) => {
-      const name = (p.name || "").toLowerCase();
+      const rawName = p.name || "";
+      const rawPid = p.patientId || "";
+      const name = rawName.toLowerCase();
+      const pid = rawPid.toLowerCase();
       const phone = digitsOnly(p.phone || "");
-      const pid = (p.patientId || "").toLowerCase();
+
+      const nameNorm = normalizeText(rawName);
+      const pidNorm = normalizeText(rawPid);
 
       return (
         name.includes(term) ||
         pid.includes(term) ||
+        (normTerm && nameNorm.includes(normTerm)) ||
+        (normTerm && pidNorm.includes(normTerm)) ||
         (dig && phone.includes(dig))
       );
     });

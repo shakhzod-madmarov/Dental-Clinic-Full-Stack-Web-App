@@ -3,6 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { AdminContext } from "../../context/AdminContext";
 import { formatDMY, formatDateTimeISO } from "../../utils/date";
+import { normalizeText } from "../../utils/text";
 
 const digitsOnly = (v) => String(v ?? "").replace(/\D/g, "");
 
@@ -85,15 +86,24 @@ const Treatments = () => {
 
     const term = search.toLowerCase();
     const digits = digitsOnly(term);
+    const normTerm = normalizeText(term);
 
     return list.filter((t) => {
-      const patient = (t.userId?.name || "").toLowerCase();
-      const dentist = (t.dentistId?.name || "").toLowerCase();
+      const rawPatient = t.userId?.name || "";
+      const rawDentist = t.dentistId?.name || "";
+
+      const patient = rawPatient.toLowerCase();
+      const dentist = rawDentist.toLowerCase();
       const phone = digitsOnly(t.userId?.phone || "");
+
+      const patientNorm = normalizeText(rawPatient);
+      const dentistNorm = normalizeText(rawDentist);
 
       return (
         patient.includes(term) ||
         dentist.includes(term) ||
+        (normTerm && patientNorm.includes(normTerm)) ||
+        (normTerm && dentistNorm.includes(normTerm)) ||
         (digits && phone.includes(digits))
       );
     });

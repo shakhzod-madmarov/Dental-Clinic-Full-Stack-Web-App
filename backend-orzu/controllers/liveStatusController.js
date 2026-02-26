@@ -1,6 +1,7 @@
 import dentistModel from "../models/dentistModel.js";
 import userModel from "../models/userModel.js";
 import appointmentModel from "../models/appointmentsModel.js";
+import { normalizeText } from "../utils/text.js";
 
 import {
   nowSlotDateTime,
@@ -248,26 +249,37 @@ export const adminLookupPatient = async (req, res) => {
   try {
     const { phone, patientId, name, q } = req.query || {};
 
-    if (q) {
-      const qq = safeStr(q);
-      const np = normalizePhone(qq);
-      if (np) {
-        const patient = await userModel.findOne({ phone: np }).lean();
-        if (patient) return res.json({ success: true, patient });
-      }
+        if (q) {
+          const qq = safeStr(q);
+          const np = normalizePhone(qq);
 
-      const byPid = await userModel.findOne({ patientId: qq }).lean();
-      if (byPid) return res.json({ success: true, patient: byPid });
+          if (np) {
+            const patient = await userModel.findOne({ phone: np }).lean();
+            if (patient) return res.json({ success: true, patient });
+          }
 
-      const patients = await userModel
-        .find({ name: { $regex: qq, $options: "i" } })
-        .limit(5)
-        .lean();
+          const byPid = await userModel.findOne({ patientId: qq }).lean();
+          if (byPid) return res.json({ success: true, patient: byPid });
 
-      if (!patients.length)
-        return res.json({ success: false, code: "NOT_FOUND" });
-      return res.json({ success: true, patients });
-    }
+          const normQ = normalizeText(qq);
+
+          const orConditions = [
+            { name: { $regex: qq, $options: "i" } },
+          ];
+
+          if (normQ) {
+            orConditions.push({ nameNormalized: { $regex: normQ } });
+          }
+
+          const patients = await userModel
+            .find({ $or: orConditions })
+            .limit(5)
+            .lean();
+
+          if (!patients.length)
+            return res.json({ success: false, code: "NOT_FOUND" });
+          return res.json({ success: true, patients });
+        }
 
     if (phone) {
       const p = normalizePhone(phone);
@@ -291,16 +303,24 @@ export const adminLookupPatient = async (req, res) => {
       return res.json({ success: true, patient });
     }
 
-    if (name) {
-      const patients = await userModel
-        .find({ name: { $regex: name, $options: "i" } })
-        .limit(5)
-        .lean();
+       if (name) {
+         const normName = normalizeText(name)
 
-      if (!patients.length)
-        return res.json({ success: false, code: "NOT_FOUND" });
-      return res.json({ success: true, patients });
-    }
+         const orConditions = [{ name: { $regex: name, $options: "i" } }];
+
+         if (normName) {
+           orConditions.push({ nameNormalized: { $regex: normName } });
+         }
+
+         const patients = await userModel
+           .find({ $or: orConditions })
+           .limit(5)
+           .lean();
+
+         if (!patients.length)
+           return res.json({ success: false, code: "NOT_FOUND" });
+         return res.json({ success: true, patients });
+       }
 
     return res.json({ success: false, code: "EMPTY_QUERY" });
   } catch (_e) {

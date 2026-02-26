@@ -49,12 +49,12 @@ const MyProfile = () => {
       );
 
       if (data.success) {
-        toast.success(data.message || "Profil yangilandi");
+        toast.success(data.message || "Akkaunt yangilandi");
         await getUserProfile();
         setIsEditing(false);
         setImage(false);
       } else {
-        toast.error(data.message || "Profilni yangilashda xatolik");
+        toast.error(data.message || "Akkauntni yangilashda xatolik");
       }
     } catch (error) {
       console.error("updateUserProfile error:", error);
@@ -201,11 +201,11 @@ const MyProfile = () => {
                   src={
                     userData?.image
                       ? String(userData.image).startsWith("blob:")
-                        ? userData.image 
-                        : backendUrl + userData.image  
+                        ? userData.image
+                        : backendUrl + userData.image
                       : profilePic
                   }
-                  alt={`${userData?.name || "User"} profili rasmi`}
+                  alt={`${userData?.name || "User"} Akkauntni rasmi`}
                   className="w-28 h-28 rounded-full object-cover border-4 border-primary/30 shadow-md"
                   onError={(e) => {
                     e.currentTarget.onerror = null;

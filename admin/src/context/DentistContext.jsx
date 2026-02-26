@@ -96,14 +96,14 @@ const DentistContextProvider = ({ children }) => {
         );
 
         if (!data?.success) {
-          toast.error(data?.message || "Walk-in qo‘shilmadi");
+          toast.error(data?.message || "Jonli qo‘shilmadi");
           return data;
         }
 
-        toast.success(data.message || "Walk-in qo‘shildi");
+        toast.success(data.message || "Jonli qo‘shildi");
         return data;
       } catch {
-        toast.error("Walk-in qo‘shishda xatolik");
+        toast.error("Jonli qo‘shishda xatolik");
         return { success: false };
       }
     };

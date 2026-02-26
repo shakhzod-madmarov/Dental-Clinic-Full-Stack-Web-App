@@ -142,7 +142,7 @@ const Footer = () => {
           </h3>
           <div className="w-full h-40 sm:h-44 md:h-40 rounded-[12px] overflow-hidden shadow-md">
             <iframe
-              title="Orzu Stoma Location"
+              title="Orzu Stoma Denta Location"
               src="https://yandex.ru/map-widget/v1/-/CLH6F2Pk"
               width="100%"
               height="100%"

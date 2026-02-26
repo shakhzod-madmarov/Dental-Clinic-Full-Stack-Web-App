@@ -5,6 +5,7 @@ import { DentistContext } from "../../context/DentistContext";
 import PatientModal from "../../components/PatientModal";
 import { formatAnyDateTimeDMY } from "../../utils/date";
 import profilePic from "../../assets/profile_pic.png";
+import { normalizeText } from "../../utils/text";
 
 const toImgUrl = (backendUrl, img) => {
   const s = String(img || "").trim();
@@ -35,10 +36,19 @@ const DentistPatients = () => {
     if (!term) return list;
 
     const digits = term.replace(/\D/g, "");
+    const normTerm = normalizeText(term);
+
     return list.filter((p) => {
-      const name = (p?.name || "").toLowerCase();
+      const rawName = p?.name || "";
+      const nameLc = rawName.toLowerCase();
+      const nameNorm = normalizeText(rawName);
       const phone = String(p?.phone || "").replace(/\D/g, "");
-      return name.includes(term) || (digits && phone.includes(digits));
+
+      return (
+        nameLc.includes(term) ||
+        (normTerm && nameNorm.includes(normTerm)) ||
+        (digits && phone.includes(digits))
+      );
     });
   }, [patients, search]);
 

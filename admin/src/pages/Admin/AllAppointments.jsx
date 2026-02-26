@@ -7,6 +7,7 @@ import {
   isoToday,
 } from "../../utils/date";
 import { useAppointmentsDayPagination } from "../../hooks/useAppointmentsDayPagination";
+import { normalizeText } from "../../utils/text";
 
 const dateToTs = (dateStr) => {
   if (!dateStr) return 0;
@@ -97,15 +98,30 @@ const AllAppointments = () => {
       list = list.filter((a) => a.slotDate === customDate);
     }
 
-    if (search) {
-      const s = search.toLowerCase();
-      list = list.filter(
-        (a) =>
-          a.userData?.name?.toLowerCase().includes(s) ||
-          a.userData?.phone?.includes(s) ||
-          a.dentistData?.name?.toLowerCase().includes(s),
-      );
-    }
+        if (search) {
+          const s = search.toLowerCase();
+          const norm = normalizeText(s);
+
+          list = list.filter((a) => {
+            const userName = a.userData?.name || "";
+            const dentistName = a.dentistData?.name || "";
+            const phone = a.userData?.phone || "";
+
+            const userNameLc = userName.toLowerCase();
+            const dentistNameLc = dentistName.toLowerCase();
+
+            const userNameNorm = normalizeText(userName);
+            const dentistNameNorm = normalizeText(dentistName);
+
+            return (
+              userNameLc.includes(s) ||
+              dentistNameLc.includes(s) ||
+              (norm && userNameNorm.includes(norm)) ||
+              (norm && dentistNameNorm.includes(norm)) ||
+              phone.includes(s)
+            );
+          });
+        }
 
     return list;
   }, [appointments, filter, customDate, search]);

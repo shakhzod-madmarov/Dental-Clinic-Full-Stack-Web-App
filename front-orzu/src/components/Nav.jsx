@@ -34,7 +34,7 @@ const Nav = () => {
           <img
             className="w-20 cursor-pointer"
             src={assets.logo}
-            alt="logo orzu stoma"
+            alt="logo orzu stoma denta"
           />
         </NavLink>
         <ul className="hidden lg:flex items-center gap-6 font-medium">
@@ -71,7 +71,7 @@ const Nav = () => {
                         : `${import.meta.env.VITE_BACKEND_URL}${userData.image}`
                       : profilePic
                   }
-                  alt="profile"
+                  alt="Akkaunt rasmi"
                   className="w-8 h-8 rounded-full object-cover"
                   onError={(e) => {
                     e.currentTarget.src = profilePic;
@@ -81,7 +81,7 @@ const Nav = () => {
               <ul className="absolute top-10 right-0 w-44 bg-white border border-gray-300 rounded-md shadow-md py-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 <NavLink to="/myprofile">
                   <li className="px-3 py-2 hover:bg-gray-100">
-                    Mening profilim
+                    Mening akkauntim
                   </li>
                 </NavLink>
                 <NavLink to="/myappointments">
@@ -98,14 +98,14 @@ const Nav = () => {
                   className="px-3 py-2 hover:bg-gray-100 cursor-pointer"
                   onClick={logout}
                 >
-                  Tizimdan(Profildan) chiqish
+                  Akkauntdan chiqish
                 </li>
               </ul>
             </div>
           ) : (
             <NavLink to="/login">
               <button className="bg-primary text-white px-4 py-2 rounded-md hover:bg-secondary transition">
-                Tizimga(Profilga) kirish
+                Akkauntga kirish
               </button>
             </NavLink>
           )}
@@ -147,7 +147,11 @@ const Nav = () => {
           <>
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
               <NavLink to="/" onClick={() => setShowMenu(false)}>
-                <img className="w-28" src={assets.logo} alt="Orzu Stoma" />
+                <img
+                  className="w-28"
+                  src={assets.logo}
+                  alt="Orzu Stoma Denta"
+                />
               </NavLink>
               <button
                 className="p-2 rounded-md focus:outline-none"
@@ -202,7 +206,7 @@ const Nav = () => {
                               : `${import.meta.env.VITE_BACKEND_URL}${userData.image}`
                             : profilePic
                         }
-                        alt="profile"
+                        alt="Akkaunt rasmi"
                         onError={(e) => {
                           e.currentTarget.src = profilePic;
                         }}
@@ -213,7 +217,7 @@ const Nav = () => {
                       onClick={() => setShowMenu(false)}
                       className="block px-4 py-2 hover:bg-gray-100 rounded-md"
                     >
-                      Mening profilim
+                      Mening akkauntim
                     </NavLink>
                     <NavLink
                       to="/myappointments"
@@ -237,7 +241,7 @@ const Nav = () => {
                       }}
                       className="w-full text-left px-4 py-2 hover:bg-gray-100 rounded-md"
                     >
-                      Tizimdan(Profildan) chiqish
+                      Akkauntdan chiqish
                     </button>
                   </div>
                 ) : (
@@ -247,7 +251,7 @@ const Nav = () => {
                     className="block"
                   >
                     <button className="w-full bg-primary text-white px-4 py-3 rounded-md">
-                      Tizimga(Profilga) kirish
+                      Akkauntga kirish
                     </button>
                   </NavLink>
                 )}

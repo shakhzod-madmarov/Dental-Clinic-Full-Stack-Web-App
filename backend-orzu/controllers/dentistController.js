@@ -536,7 +536,11 @@ export const updateDentistProfile = async (req, res) => {
       .findByIdAndUpdate(req.dentistId, update, { new: true })
       .select("-password");
 
-    res.json({ success: true, message: "Profil yangilandi", dentist: updated });
+    res.json({
+      success: true,
+      message: "Akkaunt muvaffaqiyatli yangilandi",
+      dentist: updated,
+    });
   } catch (error) {
     res.json({ success: false, message: error.message });
   }

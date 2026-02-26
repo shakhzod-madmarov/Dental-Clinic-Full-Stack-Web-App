@@ -21,11 +21,11 @@ export const assets = {
 
 export const specialityData = [
   {
-    speciality: "Ayol Stomatolog",
+    speciality: "Ayol stomatolog",
     image: Female_dentistry,
   },
   {
-    speciality: "Terapevtik stomatologiya (Tish terapevti)",
+    speciality: "Terapevtik stomatologiy",
     image: Therapeutic_dentistry,
   },
   {
@@ -37,7 +37,7 @@ export const specialityData = [
     image: Orthopedic_dentistry,
   },
   {
-    speciality: "Jarrohlik stomatologiya (Stomatolog-xirurgiya)",
+    speciality: "Stomatologiya Jarrohligi",
     image: Surgery_denistry,
   },
   {
@@ -45,7 +45,7 @@ export const specialityData = [
     image: Parodontologia_dentistry,
   },
   {
-    speciality: "Bolalar stomatologiyasi (Pedodontiya)",
+    speciality: "Bolalar stomatologiyasi",
     image: Pedodontics_dentistry,
   },
   {

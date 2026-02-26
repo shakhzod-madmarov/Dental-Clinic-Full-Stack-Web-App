@@ -75,11 +75,11 @@ const About = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="text-white">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight">
-                Orzu Stoma — Sog‘lom tabassum, ishonchli g‘amxo‘rlik
+                Orzu Stoma Denta — Sog‘lom tabassum, ishonchli g‘amxo‘rlik
               </h1>
               <p className="mt-4 text-sm sm:text-base max-w-xl">
-                Biz zamonaviy usullar, malakali stomatologlar va bemor markazli
-                yondashuv orqali har bir tashrifni qulay va samarali qilamiz.
+                Biz zamonaviy usullar orqali har bir tashrifni qulay va samarali
+                qilamiz.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
@@ -189,11 +189,11 @@ const About = () => {
             </div>
             <div className="flex justify-around md:col-span-2">
               <article className="text-center">
-                <span className="text-3xl font-bold text-primary">+5</span>
+                <span className="text-3xl font-bold text-primary">7+</span>
                 <p className="text-sm text-gray-500">Yillik tajriba</p>
               </article>
               <article className="text-center">
-                <span className="text-3xl font-bold text-primary">250+</span>
+                <span className="text-3xl font-bold text-primary">15000+</span>
                 <p className="text-sm text-gray-500">Mamnun mijozlar</p>
               </article>
               <article className="text-center">
